@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0c0519" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Mercado do Strepador — Catálogo Completo Albion Online</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            strep: {
+              bg: '#0c0519',
+              surface: '#160a2b',
+              surface2: '#221040',
+              surface3: '#2e1657',
+              border: '#4c1d95',
+              neon: '#d946ef',
+              violet: '#a855f7',
+              lilac: '#f3e8ff',
+              emerald: '#10b981',
+              crimson: '#f43f5e',
+              cyan: '#38bdf8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      background-color: #0c0519;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.22), transparent 55%),
+        radial-gradient(circle at 85% 20%, rgba(217, 70, 239, 0.14), transparent 45%);
+      color: #faf5ff;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes pulsarEnergia {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .animate-pulsar-energia {
+      animation: pulsarEnergia 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-strep-bg text-purple-50 min-h-screen flex flex-col selection:bg-fuchsia-500/35 selection:text-fuchsia-100">
+
+  <header class="sticky top-0 z-30 bg-strep-surface/95 backdrop-blur-md border-b border-strep-border">
+    <div class="max-w-5xl mx-auto px-3 pt-2.5 pb-2 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-fuchsia-400 via-purple-500 to-violet-800 flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-fuchsia-600/30 border border-fuchsia-300/30 shrink-0">
+            MS
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 class="text-sm font-extrabold tracking-tight text-white truncate">Mercado do Strepador</h1>
+              <span id="badgeFonteDados" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0">
+                <span id="pontoStatus" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span id="textoStatus">Ao Vivo</span>
+              </span>
+            </div>
+            <p id="textoUltimaAtualizacao" class="text-[11px] text-purple-200/75 truncate">Carregando banco completo de itens...</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <label for="seletorServidor" class="sr-only">Servidor do Albion Online</label>
+          <select id="seletorServidor" onchange="aoMudarServidor()" class="bg-strep-surface2 text-fuchsia-200 border border-strep-border rounded-xl px-2 py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-fuchsia-500/70 min-h-[36px]">
+            <option value="west">🌎 Américas</option>
+            <option value="europe">🇪🇺 Europa</option>
+            <option value="east">🌏 Ásia</option>
+          </select>
+
+          <button id="botaoConfigGlobal" onclick="alternarPainelConfig()" aria-expanded="false" title="Configurações globais" class="p-2 rounded-xl bg-strep-surface2 hover:bg-strep-surface3 active:scale-95 border border-strep-border text-purple-100 transition min-h-[36px] min-w-[36px] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+
+          <button id="botaoAtualizar" onclick="atualizarManualmente()" title="Atualizar preços e itens" class="p-2 rounded-xl bg-strep-surface2 hover:bg-strep-surface3 active:scale-95 border border-strep-border text-fuchsia-300 transition min-h-[36px] min-w-[36px] flex items-center justify-center">
+            <svg id="iconeAtualizar" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+        <div class="relative flex items-center sm:col-span-6">
+          <svg class="w-4 h-4 text-purple-300/70 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="campoBusca"
+            type="search"
+            oninput="aoDigitarBusca()"
+            placeholder="Buscar em todos os itens (nome PT/EN ou ID)..."
+            class="w-full bg-strep-surface2 text-white placeholder-purple-200/55 border border-strep-border rounded-xl pl-9 pr-9 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500/70 min-h-[38px]"
+          />
+          <button id="botaoLimparBusca" onclick="limparBusca()" class="hidden absolute right-2 p-1.5 text-purple-200/70 hover:text-white rounded-lg" aria-label="Limpar busca">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 sm:col-span-6">
+          <select id="seletorTier" onchange="aoMudarFiltroMercado()" title="Filtrar por Tier" class="bg-strep-surface2 text-white border border-strep-border rounded-xl px-2 py-1.5 text-xs font-semibold min-h-[38px]">
+            <option value="all">Todos Tiers</option>
+            <option value="1">Tier 1</option>
+            <option value="2">Tier 2</option>
+            <option value="3">Tier 3</option>
+            <option value="4">Tier 4</option>
+            <option value="5">Tier 5</option>
+            <option value="6">Tier 6</option>
+            <option value="7">Tier 7</option>
+            <option value="8">Tier 8</option>
+          </select>
+
+          <select id="seletorEncantamentoTopo" onchange="aoMudarEncantamento(this.value)" title="Encantamento (.0 até .4)" class="bg-strep-surface2 text-fuchsia-200 border border-fuchsia-500/40 rounded-xl px-2 py-1.5 text-xs font-bold min-h-[38px]">
+            <option value="0">.0 Normal</option>
+            <option value="1">.1 Incomum</option>
+            <option value="2">.2 Raro</option>
+            <option value="3">.3 Épico</option>
+            <option value="4">.4 Lendário</option>
+          </select>
+
+          <select id="seletorQualidadeTopo" onchange="aoMudarQualidade(this.value)" title="Qualidade do item" class="bg-strep-surface2 text-emerald-200 border border-emerald-500/40 rounded-xl px-2 py-1.5 text-xs font-bold min-h-[38px]">
+            <option value="1">Q1 Normal</option>
+            <option value="2">Q2 Bom</option>
+            <option value="3">Q3 Excepcional</option>
+            <option value="4">Q4 Excelente</option>
+            <option value="5">Q5 Obra-prima</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="painelConfigGlobal" class="hidden bg-strep-surface2/95 border border-strep-border rounded-2xl p-3 space-y-3 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-fuchsia-300">Configurações Globais</span>
+          <button onclick="alternarPainelConfig()" class="text-xs text-purple-100 hover:text-white px-2.5 py-1 rounded-lg bg-strep-surface border border-strep-border/70">Fechar</button>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between flex-wrap gap-1">
+            <span class="text-[11px] font-semibold text-purple-200/80">Cidades (<span id="contadorCidades" class="text-fuchsia-300">0</span>)</span>
+            <div class="flex items-center gap-2 text-[11px]">
+              <button onclick="selecionarTodasCidades()" class="text-fuchsia-300 hover:underline font-semibold">Todas</button>
+              <span class="text-purple-400/50">|</span>
+              <button onclick="selecionarApenasReais()" class="text-fuchsia-300 hover:underline font-semibold">Apenas Reais</button>
+            </div>
+          </div>
+          <div id="containerCidadesConfig" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="bg-strep-surface border border-strep-border/80 rounded-xl p-2.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-white">Status Premium</div>
+              <div class="text-[11px] text-purple-200/75">Com Premium: 4,0% venda • Sem Premium: 8,0% venda</div>
+            </div>
+            <button id="botaoTogglePremium" onclick="alternarPremium()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition min-h-[36px]">
+              Com Premium
+            </button>
+          </div>
+
+          <div>
+            <label for="taxaImpostoMercadoInput" class="block text-[11px] font-semibold text-purple-200/80 mb-1">Taxa Adicional / Listagem de Mercado (%)</label>
+            <input id="taxaImpostoMercadoInput" type="number" min="0" max="25" step="0.1" value="2.5" onchange="aoMudarTaxas()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-1.5 text-xs font-bold tabular-nums min-h-[38px]" />
+          </div>
+
+          <div id="resumoTaxasConfig" class="text-[11px] text-emerald-300 font-semibold">
+            Taxa total de venda estimada: 6,5% (4,0% venda + 2,5% listagem)
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div id="bannerAviso" class="hidden max-w-5xl w-full mx-auto px-3 pt-2.5">
+    <div id="bannerInterno" class="rounded-xl px-3 py-2.5 text-xs flex items-start justify-between gap-2 border">
+      <div id="mensagemAviso" class="leading-relaxed"></div>
+      <button onclick="fecharAviso()" class="text-current opacity-75 hover:opacity-100 font-bold px-1.5 py-0.5">✕</button>
+    </div>
+  </div>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-3 pt-3 pb-24">
+
+    <section id="aba-mercado" class="space-y-3">
+      <div id="chipsCategorias" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+      <div class="flex items-center justify-between gap-2 bg-strep-surface border border-strep-border rounded-2xl px-3 py-2 flex-wrap">
+        <div class="text-xs text-purple-100">
+          <strong id="contadorItensVisiveis" class="text-fuchsia-300 tabular-nums">0</strong> itens no catálogo •
+          <span id="rotuloVarianteTopo" class="text-emerald-300 font-semibold">.0 • Q1 Normal</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="ordenacaoMercado" onchange="aoMudarFiltroMercado()" class="bg-strep-surface2 text-purple-100 border border-strep-border rounded-xl px-2 py-1 text-xs font-semibold min-h-[34px]">
+            <option value="padrao">Ordenar: Padrão / Tier</option>
+            <option value="nome">Nome (A–Z)</option>
+            <option value="menor_venda">Menor Venda</option>
+            <option value="maior_compra">Maior Compra</option>
+            <option value="spread">Maior Diferença %</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="containerListaMercado" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+
+      <div id="barraPaginacao" class="flex items-center justify-between gap-2 bg-strep-surface border border-strep-border rounded-2xl px-3 py-2.5">
+        <button id="btnPaginaAnterior" onclick="mudarPagina(-1)" class="px-3 py-1.5 rounded-xl bg-strep-surface2 hover:bg-strep-surface3 disabled:opacity-40 text-xs font-bold text-white border border-strep-border transition min-h-[36px]">
+          ← Anterior
+        </button>
+        <span id="infoPaginacao" class="text-xs font-semibold text-purple-200 tabular-nums">Página 1 de 1</span>
+        <button id="btnProximaPagina" onclick="mudarPagina(1)" class="px-3 py-1.5 rounded-xl bg-strep-surface2 hover:bg-strep-surface3 disabled:opacity-40 text-xs font-bold text-white border border-strep-border transition min-h-[36px]">
+          Próxima →
+        </button>
+      </div>
+    </section>
+
+    <section id="aba-flipper" class="hidden space-y-3">
+      <div class="grid grid-cols-2 gap-2 bg-strep-surface border border-strep-border rounded-2xl p-1.5">
+        <button id="subaba-flip" onclick="alternarSubabaFlip('flip')" class="py-2 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white shadow-sm shadow-fuchsia-600/30 transition min-h-[40px]">
+          Calculadora de Flip
+        </button>
+        <button id="subaba-rotas" onclick="alternarSubabaFlip('rotas')" class="py-2 px-3 rounded-xl text-xs font-bold text-purple-200/80 hover:text-white transition min-h-[40px]">
+          Rotas &amp; Black Market
+        </button>
+      </div>
+
+      <div id="painelFlipCalculo" class="bg-strep-surface border border-strep-border rounded-2xl p-3.5 space-y-3">
+        <div class="flex items-center gap-3">
+          <img id="flipItemIcone" src="" alt="" class="w-12 h-12 rounded-xl bg-strep-surface2 border border-strep-border object-contain p-1 shrink-0" />
+          <div>
+            <h2 class="text-base font-bold text-white">Calculadora de Flip</h2>
+            <p class="text-xs text-purple-200/75">Lucro líquido descontando taxas de venda e listagem para a variante ativa.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="flipItemSelect" class="block text-xs font-semibold text-purple-100 mb-1">Item</label>
+            <select id="flipItemSelect" onchange="preencherPrecosFlip()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-3 py-2 text-xs font-semibold min-h-[42px]"></select>
+          </div>
+          <div>
+            <label for="flipCidadeSelect" class="block text-xs font-semibold text-purple-100 mb-1">Cidade</label>
+            <select id="flipCidadeSelect" onchange="preencherPrecosFlip()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-3 py-2 text-xs font-semibold min-h-[42px]"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="flipCompraInput" class="block text-[11px] font-semibold text-sky-300 mb-1">Compra (un.)</label>
+            <input id="flipCompraInput" type="number" min="0" step="1" oninput="calcularFlip()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[42px]" />
+          </div>
+          <div>
+            <label for="flipVendaInput" class="block text-[11px] font-semibold text-fuchsia-300 mb-1">Venda (un.)</label>
+            <input id="flipVendaInput" type="number" min="0" step="1" oninput="calcularFlip()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[42px]" />
+          </div>
+          <div>
+            <label for="flipQtdInput" class="block text-[11px] font-semibold text-purple-100 mb-1">Quantidade</label>
+            <input id="flipQtdInput" type="number" min="1" step="1" value="10" oninput="calcularFlip()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[42px]" />
+          </div>
+        </div>
+
+        <div class="bg-strep-surface2 border border-strep-border rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-purple-200/80">Lucro Líquido Estimado</span>
+            <span id="flipMargemBadge" class="px-2 py-0.5 rounded-full text-xs font-bold tabular-nums bg-emerald-500/15 text-emerald-300">Margem 0,0%</span>
+          </div>
+          <div id="flipLucroTotal" class="text-2xl font-extrabold text-emerald-300 tabular-nums">+0</div>
+          <div class="grid grid-cols-3 gap-2 text-center pt-1 text-[11px]">
+            <div class="bg-strep-surface rounded-xl p-2 border border-strep-border/50">
+              <div class="text-purple-200/70 text-[10px]">Lucro / un.</div>
+              <div id="flipLucroUnit" class="font-bold text-white tabular-nums mt-0.5">0</div>
+            </div>
+            <div class="bg-strep-surface rounded-xl p-2 border border-strep-border/50">
+              <div class="text-purple-200/70 text-[10px]">Taxas Totais</div>
+              <div id="flipTaxasTotal" class="font-bold text-rose-400 tabular-nums mt-0.5">0</div>
+            </div>
+            <div class="bg-strep-surface rounded-xl p-2 border border-strep-border/50">
+              <div class="text-purple-200/70 text-[10px]">Investimento</div>
+              <div id="flipInvestimento" class="font-bold text-sky-300 tabular-nums mt-0.5">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="painelRotasCalculo" class="hidden bg-strep-surface border border-strep-border rounded-2xl p-3.5 space-y-3">
+        <div class="flex items-center gap-3">
+          <img id="rotaItemIcone" src="" alt="" class="w-12 h-12 rounded-xl bg-strep-surface2 border border-strep-border object-contain p-1 shrink-0" />
+          <div>
+            <h2 class="text-base font-bold text-white">Rotas entre Cidades &amp; Black Market</h2>
+            <p class="text-xs text-purple-200/75">Simule transporte entre cidades reais, Caerleon e Mercado Negro.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label for="rotaItemSelect" class="block text-xs font-semibold text-purple-100 mb-1">Item</label>
+            <select id="rotaItemSelect" onchange="aoMudarRota()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-semibold min-h-[40px]"></select>
+          </div>
+          <div>
+            <label for="rotaOrigemSelect" class="block text-xs font-semibold text-purple-100 mb-1">Origem (Compra)</label>
+            <select id="rotaOrigemSelect" onchange="aoMudarRota()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-semibold min-h-[40px]"></select>
+          </div>
+          <div>
+            <label for="rotaDestinoSelect" class="block text-xs font-semibold text-purple-100 mb-1">Destino (Venda)</label>
+            <select id="rotaDestinoSelect" onchange="calcularRota()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-semibold min-h-[40px]"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div>
+            <label for="rotaCompraInput" class="block text-[11px] font-semibold text-sky-300 mb-1">Compra Origem</label>
+            <input id="rotaCompraInput" type="number" min="0" step="1" oninput="calcularRota()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[40px]" />
+          </div>
+          <div>
+            <label for="rotaVendaInput" class="block text-[11px] font-semibold text-fuchsia-300 mb-1">Venda Destino</label>
+            <input id="rotaVendaInput" type="number" min="0" step="1" oninput="calcularRota()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[40px]" />
+          </div>
+          <div>
+            <label for="rotaQtdInput" class="block text-[11px] font-semibold text-purple-100 mb-1">Quantidade</label>
+            <input id="rotaQtdInput" type="number" min="1" step="1" value="20" oninput="calcularRota()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[40px]" />
+          </div>
+          <div>
+            <label for="rotaPesoUnitInput" class="block text-[11px] font-semibold text-purple-200/80 mb-1">Peso / un. (kg)</label>
+            <input id="rotaPesoUnitInput" type="number" min="0" step="0.1" value="1.5" oninput="calcularRota()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[40px]" />
+          </div>
+          <div>
+            <label for="rotaCapacidadeInput" class="block text-[11px] font-semibold text-purple-200/80 mb-1">Capacidade Carga (kg)</label>
+            <input id="rotaCapacidadeInput" type="number" min="1" step="10" value="500" oninput="calcularRota()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[40px]" />
+          </div>
+          <div>
+            <label for="rotaCustoExtraInput" class="block text-[11px] font-semibold text-amber-300 mb-1">Custo Extra / Viagem</label>
+            <input id="rotaCustoExtraInput" type="number" min="0" step="100" value="2500" oninput="calcularRota()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[40px]" />
+          </div>
+        </div>
+
+        <div class="bg-strep-surface2 border border-strep-border rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-purple-200/80">Lucro Líquido da Rota</span>
+            <span id="rotaResumoPeso" class="text-[11px] font-semibold text-purple-200/80 tabular-nums">Peso: 0 kg • 0 viagens</span>
+          </div>
+          <div id="rotaLucroTotal" class="text-2xl font-extrabold text-emerald-300 tabular-nums">+0</div>
+          <div class="grid grid-cols-3 gap-2 text-center pt-1 text-[11px]">
+            <div class="bg-strep-surface rounded-xl p-2 border border-strep-border/50">
+              <div class="text-purple-200/70 text-[10px]">Prata / kg</div>
+              <div id="rotaPrataKg" class="font-bold text-amber-300 tabular-nums mt-0.5">0</div>
+            </div>
+            <div class="bg-strep-surface rounded-xl p-2 border border-strep-border/50">
+              <div class="text-purple-200/70 text-[10px]">Lucro / un.</div>
+              <div id="rotaLucroUnit" class="font-bold text-white tabular-nums mt-0.5">0</div>
+            </div>
+            <div class="bg-strep-surface rounded-xl p-2 border border-strep-border/50">
+              <div class="text-purple-200/70 text-[10px]">Margem Líquida</div>
+              <div id="rotaMargem" class="font-bold text-emerald-300 tabular-nums mt-0.5">0,0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-fuchsia-300">Melhores Destinos para este Item</h3>
+            <span class="text-[10px] text-purple-200/70">Toque para preencher destino</span>
+          </div>
+          <div id="listaMelhoresDestinos" class="space-y-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="aba-craft" class="hidden space-y-3">
+      <div class="bg-strep-surface border border-strep-border rounded-2xl p-3.5 space-y-3">
+        <div class="flex items-center gap-3">
+          <img id="craftItemIcone" src="" alt="" class="w-12 h-12 rounded-xl bg-strep-surface2 border border-strep-border object-contain p-1 shrink-0" />
+          <div>
+            <h2 class="text-base font-bold text-white">Calculadora de Craft &amp; Refino</h2>
+            <p class="text-xs text-purple-200/75">Considere retorno de recursos (RRR), taxa de estação e impostos do mercado.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="craftItemSelect" class="block text-xs font-semibold text-purple-100 mb-1">Item Final</label>
+            <select id="craftItemSelect" onchange="aoMudarItemCraft()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-3 py-2 text-xs font-semibold min-h-[40px]"></select>
+          </div>
+          <div>
+            <label for="craftCidadeVendaSelect" class="block text-xs font-semibold text-purple-100 mb-1">Cidade de Venda</label>
+            <select id="craftCidadeVendaSelect" onchange="aoMudarCidadeCraft()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-3 py-2 text-xs font-semibold min-h-[40px]"></select>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <span class="text-[11px] font-semibold text-purple-200/75">Predefinições RRR + Taxas</span>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <button onclick="aplicarPresetRrr(15.2)" class="px-2.5 py-2 rounded-xl bg-strep-surface2 hover:bg-strep-surface3 border border-strep-border text-[11px] font-bold text-purple-100 transition">Sem Foco (15,2%)</button>
+            <button onclick="aplicarPresetRrr(24.8)" class="px-2.5 py-2 rounded-xl bg-strep-surface2 hover:bg-strep-surface3 border border-strep-border text-[11px] font-bold text-purple-100 transition">Cidade Normal (24,8%)</button>
+            <button onclick="aplicarPresetRrr(36.7)" class="px-2.5 py-2 rounded-xl bg-strep-surface2 hover:bg-strep-surface3 border border-strep-border text-[11px] font-bold text-fuchsia-200 transition">Bônus Cidade (36,7%)</button>
+            <button onclick="aplicarPresetRrr(47.9)" class="px-2.5 py-2 rounded-xl bg-strep-surface2 hover:bg-strep-surface3 border border-strep-border text-[11px] font-bold text-emerald-200 transition">Foco + Bônus (47,9%)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div>
+            <label for="craftQtdInput" class="block text-[11px] font-semibold text-purple-100 mb-1">Qtd. Craftada</label>
+            <input id="craftQtdInput" type="number" min="1" step="1" value="10" oninput="calcularCraft()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[40px]" />
+          </div>
+          <div>
+            <label for="craftMatQtdInput" class="block text-[11px] font-semibold text-purple-100 mb-1">Mat. / Item</label>
+            <input id="craftMatQtdInput" type="number" min="0" step="0.1" value="2" oninput="calcularCraft()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[40px]" />
+          </div>
+          <div>
+            <label for="craftMatPrecoInput" class="block text-[11px] font-semibold text-sky-300 mb-1">Custo Mat. (un.)</label>
+            <input id="craftMatPrecoInput" type="number" min="0" step="1" value="4000" oninput="calcularCraft()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[40px]" />
+          </div>
+          <div>
+            <label for="craftRrrInput" class="block text-[11px] font-semibold text-emerald-300 mb-1">Retorno RRR (%)</label>
+            <input id="craftRrrInput" type="number" min="0" max="90" step="0.1" value="36.7" oninput="calcularCraft()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[40px]" />
+          </div>
+          <div>
+            <label for="craftTaxaEstacaoInput" class="block text-[11px] font-semibold text-amber-300 mb-1">Taxa Estação (un.)</label>
+            <input id="craftTaxaEstacaoInput" type="number" min="0" step="10" value="250" oninput="calcularCraft()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[40px]" />
+          </div>
+          <div>
+            <label for="craftVendaInput" class="block text-[11px] font-semibold text-fuchsia-300 mb-1">Venda Item Final</label>
+            <input id="craftVendaInput" type="number" min="0" step="1" value="11000" oninput="calcularCraft()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[40px]" />
+          </div>
+        </div>
+
+        <div class="bg-strep-surface2 border border-strep-border rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-purple-200/80">Lucro Líquido do Craft</span>
+            <span id="craftMargemBadge" class="px-2 py-0.5 rounded-full text-xs font-bold tabular-nums bg-emerald-500/15 text-emerald-300">Margem 0,0%</span>
+          </div>
+          <div id="craftLucroTotal" class="text-2xl font-extrabold text-emerald-300 tabular-nums">+0</div>
+          <div class="grid grid-cols-3 gap-2 text-center pt-1 text-[11px]">
+            <div class="bg-strep-surface rounded-xl p-2 border border-strep-border/50">
+              <div class="text-purple-200/70 text-[10px]">Custo Líquido Mat.</div>
+              <div id="craftCustoLiquidoMat" class="font-bold text-white tabular-nums mt-0.5">0</div>
+            </div>
+            <div class="bg-strep-surface rounded-xl p-2 border border-strep-border/50">
+              <div class="text-purple-200/70 text-[10px]">Taxa Estação</div>
+              <div id="craftTaxaEstacaoTotal" class="font-bold text-amber-300 tabular-nums mt-0.5">0</div>
+            </div>
+            <div class="bg-strep-surface rounded-xl p-2 border border-strep-border/50">
+              <div class="text-purple-200/70 text-[10px]">Mat. Devolvidos</div>
+              <div id="craftMatDevolvidos" class="font-bold text-emerald-300 tabular-nums mt-0.5">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="aba-portfolio" class="hidden space-y-3">
+      <div class="grid grid-cols-3 gap-2">
+        <div class="bg-strep-surface border border-strep-border rounded-2xl p-3">
+          <div class="text-[11px] text-purple-200/75">Capital Alocado</div>
+          <div id="pfCapitalAlocado" class="text-base sm:text-lg font-extrabold text-white tabular-nums mt-0.5">0</div>
+        </div>
+        <div class="bg-strep-surface border border-strep-border rounded-2xl p-3">
+          <div class="text-[11px] text-purple-200/75">Lucro Realizado</div>
+          <div id="pfLucroRealizado" class="text-base sm:text-lg font-extrabold text-emerald-300 tabular-nums mt-0.5">+0</div>
+        </div>
+        <div class="bg-strep-surface border border-strep-border rounded-2xl p-3">
+          <div class="text-[11px] text-purple-200/75">Em Aberto</div>
+          <div id="pfEmAberto" class="text-base sm:text-lg font-extrabold text-fuchsia-300 tabular-nums mt-0.5">0</div>
+        </div>
+      </div>
+
+      <div class="bg-strep-surface border border-strep-border rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-white">Registrar Operação / Estoque</h2>
+          <span class="text-[10px] text-purple-200/70">Salvo no aparelho</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div>
+            <label for="pfItemSelect" class="block text-[11px] font-semibold text-purple-200/80 mb-1">Item</label>
+            <select id="pfItemSelect" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-semibold min-h-[38px]"></select>
+          </div>
+          <div>
+            <label for="pfCidadeSelect" class="block text-[11px] font-semibold text-purple-200/80 mb-1">Cidade</label>
+            <select id="pfCidadeSelect" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-semibold min-h-[38px]"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="pfQtdInput" class="block text-[11px] font-semibold text-purple-200/80 mb-1">Quantidade</label>
+            <input id="pfQtdInput" type="number" min="1" step="1" value="1" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[38px]" />
+          </div>
+          <div>
+            <label for="pfCompraInput" class="block text-[11px] font-semibold text-sky-300 mb-1">Compra (un.)</label>
+            <input id="pfCompraInput" type="number" min="0" step="1" placeholder="0" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[38px]" />
+          </div>
+          <div>
+            <label for="pfAlvoInput" class="block text-[11px] font-semibold text-fuchsia-300 mb-1">Alvo Venda</label>
+            <input id="pfAlvoInput" type="number" min="0" step="1" placeholder="0" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold tabular-nums min-h-[38px]" />
+          </div>
+        </div>
+
+        <button onclick="adicionarAoPortfolio()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-fuchsia-500 to-purple-600 hover:brightness-110 active:scale-[0.99] text-white text-xs font-extrabold shadow-md shadow-fuchsia-600/25 transition min-h-[40px]">
+          + Adicionar ao Portfólio
+        </button>
+      </div>
+
+      <div id="listaPortfolio" class="space-y-2"></div>
+    </section>
+
+    <section id="aba-catalogo" class="hidden space-y-3">
+      <div class="bg-strep-surface border border-strep-border rounded-2xl p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <h2 class="text-sm font-bold text-white">Banco Completo de Itens do Albion Online</h2>
+            <p id="statusBancoItens" class="text-xs text-purple-200/75">Sincronizando todos os itens oficiais do jogo...</p>
+          </div>
+          <button onclick="recarregarBancoItensOficial()" class="px-3 py-1.5 rounded-xl bg-strep-surface2 hover:bg-strep-surface3 border border-strep-border text-xs font-bold text-fuchsia-200 transition min-h-[36px]">
+            Recarregar Banco Oficial
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+          <input id="itemManualId" type="text" placeholder="Adicionar ID Manual (ex: T6_2H_AXE)" class="bg-strep-surface2 text-white placeholder-purple-200/50 border border-strep-border rounded-xl px-3 py-2 text-xs min-h-[38px]" />
+          <input id="itemManualNome" type="text" placeholder="Nome de Exibição" class="bg-strep-surface2 text-white placeholder-purple-200/50 border border-strep-border rounded-xl px-3 py-2 text-xs min-h-[38px]" />
+          <select id="itemManualCategoria" class="bg-strep-surface2 text-white border border-strep-border rounded-xl px-3 py-2 text-xs font-semibold min-h-[38px]">
+            <option value="Armas">Armas</option>
+            <option value="Mão Secundária">Mão Secundária</option>
+            <option value="Armaduras">Armaduras</option>
+            <option value="Acessórios">Acessórios</option>
+            <option value="Montarias">Montarias</option>
+            <option value="Recursos">Recursos</option>
+            <option value="Consumíveis">Consumíveis</option>
+            <option value="Artefatos">Artefatos</option>
+            <option value="Outros">Outros</option>
+          </select>
+          <button onclick="adicionarItemPersonalizado()" class="py-2 px-3 rounded-xl bg-fuchsia-600/80 hover:bg-fuchsia-600 text-white text-xs font-bold transition min-h-[38px]">
+            + Adicionar Item Personalizado
+          </button>
+        </div>
+      </div>
+
+      <div id="listaCatalogoCompleto" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+    </section>
+
+  </main>
+
+  <div id="modalDetalhesItem" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="fecharModalAoClicarFora(event)">
+    <div class="bg-strep-surface border border-strep-border rounded-t-3xl sm:rounded-3xl w-full max-w-xl max-h-[88vh] overflow-y-auto p-4 space-y-3 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <img id="modalIcone" src="" alt="" class="w-14 h-14 rounded-2xl bg-strep-surface2 border border-strep-border object-contain p-1.5 shrink-0" />
+          <div class="min-w-0">
+            <h3 id="modalTitulo" class="text-base font-extrabold text-white truncate">Item</h3>
+            <p id="modalId" class="text-[11px] text-purple-200/70 font-mono truncate">ID</p>
+          </div>
+        </div>
+        <button onclick="fecharModalItem()" class="p-2 rounded-xl bg-strep-surface2 hover:bg-strep-surface3 text-purple-200 font-bold text-xs">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label for="modalEncantamento" class="block text-[11px] font-semibold text-fuchsia-300 mb-1">Encantamento (.0 até .4)</label>
+          <select id="modalEncantamento" onchange="aoMudarVarianteModal()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold min-h-[38px]">
+            <option value="0">.0 Normal</option>
+            <option value="1">.1 Incomum</option>
+            <option value="2">.2 Raro</option>
+            <option value="3">.3 Épico</option>
+            <option value="4">.4 Lendário</option>
+          </select>
+        </div>
+        <div>
+          <label for="modalQualidade" class="block text-[11px] font-semibold text-emerald-300 mb-1">Qualidade (Q1 até Q5)</label>
+          <select id="modalQualidade" onchange="aoMudarVarianteModal()" class="w-full bg-strep-surface2 text-white border border-strep-border rounded-xl px-2.5 py-2 text-xs font-bold min-h-[38px]">
+            <option value="1">Q1 Normal</option>
+            <option value="2">Q2 Bom</option>
+            <option value="3">Q3 Excepcional</option>
+            <option value="4">Q4 Excelente</option>
+            <option value="5">Q5 Obra-prima</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="modalTabelaCidades" class="space-y-1.5"></div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="enviarItemParaFlip()" class="py-2.5 px-3 rounded-xl bg-strep-surface2 hover:bg-strep-surface3 border border-strep-border text-xs font-bold text-fuchsia-200 transition">Calcular Flip</button>
+        <button onclick="enviarItemParaRota()" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white text-xs font-bold transition">Simular Rota</button>
+      </div>
+    </div>
+  </div>
+
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-strep-surface/95 backdrop-blur-md border-t border-strep-border">
+    <div class="max-w-5xl mx-auto grid grid-cols-5">
+      <button data-aba="aba-mercado" onclick="trocarAba('aba-mercado')" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-fuchsia-300 border-t-2 border-fuchsia-400">
+        <span>Mercado</span>
+      </button>
+      <button data-aba="aba-flipper" onclick="trocarAba('aba-flipper')" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-purple-200/70 border-t-2 border-transparent">
+        <span>Flip/Rotas</span>
+      </button>
+      <button data-aba="aba-craft" onclick="trocarAba('aba-craft')" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-purple-200/70 border-t-2 border-transparent">
+        <span>Craft</span>
+      </button>
+      <button data-aba="aba-portfolio" onclick="trocarAba('aba-portfolio')" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-purple-200/70 border-t-2 border-transparent">
+        <span>Portfólio</span>
+      </button>
+      <button data-aba="aba-catalogo" onclick="trocarAba('aba-catalogo')" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-purple-200/70 border-t-2 border-transparent">
+        <span>Catálogo</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const SERVIDORES = {
+      west: "https://west.albion-online-data.com",
+      europe: "https://europe.albion-online-data.com",
+      east: "https://east.albion-online-data.com"
+    };
+
+    const CIDADES_REAIS = ["Martlock", "Bridgewatch", "Lymhurst", "Fort Sterling", "Thetford", "Caerleon", "Brecilien"];
+    const TODAS_CIDADES = [...CIDADES_REAIS, "Black Market"];
+
+    const CATEGORIAS = ["Todas", "Armas", "Mão Secundária", "Armaduras", "Acessórios", "Montarias", "Recursos", "Consumíveis", "Artefatos", "Outros"];
+
+    const FALLBACK_CATALOGO = (() => {
+      const linhasPlaca = [
+        ["PLATE_SET1", "Soldado", 3.8, 1.9, 1.9, 1.0],
+        ["PLATE_SET2", "Cavaleiro", 3.9, 2.0, 2.0, 1.05],
+        ["PLATE_SET3", "Guardião", 4.0, 2.0, 2.0, 1.1],
+        ["PLATE_UNDEAD", "Guarda-Túmulos", 4.1, 2.1, 2.1, 1.25],
+        ["PLATE_HELL", "Demoníaca", 4.2, 2.1, 2.1, 1.35],
+        ["PLATE_KEEPER", "Judicante", 4.1, 2.1, 2.1, 1.3],
+        ["PLATE_AVALON", "Crepúsculo", 4.3, 2.2, 2.2, 1.65],
+        ["PLATE_ROYAL", "Real", 4.1, 2.1, 2.1, 1.45]
+      ];
+
+      const linhasTecido = [
+        ["CLOTH_SET1", "Acadêmico", 1.5, 0.8, 0.8, 0.95],
+        ["CLOTH_SET2", "Clérigo", 1.5, 0.8, 0.8, 1.0],
+        ["CLOTH_SET3", "Mago", 1.6, 0.8, 0.8, 1.05],
+        ["CLOTH_KEEPER", "Druida", 1.6, 0.8, 0.8, 1.25],
+        ["CLOTH_HELL", "Demoníaco", 1.7, 0.9, 0.9, 1.35],
+        ["CLOTH_MORGANA", "Cultista", 1.6, 0.8, 0.8, 1.3],
+        ["CLOTH_AVALON", "Pureza", 1.7, 0.9, 0.9, 1.65],
+        ["CLOTH_ROYAL", "Real", 1.6, 0.8, 0.8, 1.45],
+        ["CLOTH_FEY", "Feérico", 1.6, 0.8, 0.8, 1.55]
+      ];
+
+      const linhasCouro = [
+        ["LEATHER_SET1", "Mercenário", 2.5, 1.3, 1.3, 0.98],
+        ["LEATHER_SET2", "Caçador", 2.5, 1.3, 1.3, 1.03],
+        ["LEATHER_SET3", "Assassino", 2.6, 1.3, 1.3, 1.08],
+        ["LEATHER_MORGANA", "Stalker", 2.6, 1.3, 1.3, 1.25],
+        ["LEATHER_HELL", "Hellion", 2.7, 1.4, 1.4, 1.35],
+        ["LEATHER_UNDEAD", "Espectro", 2.6, 1.3, 1.3, 1.3],
+        ["LEATHER_AVALON", "Tenacidade", 2.7, 1.4, 1.4, 1.65],
+        ["LEATHER_ROYAL", "Real", 2.6, 1.3, 1.3, 1.45],
+        ["LEATHER_FEY", "Névoa", 2.6, 1.3, 1.3, 1.55]
+      ];
+
+      const baseTierSilver = { 4: 15000, 5: 29000, 6: 56000, 7: 105000, 8: 195000 };
+      const itens = [];
+
+      function adicionarPeca(slotPrefix, pecaPt, codLinha, nomeLinha, tier, peso, multPreco) {
+        let baseS = Math.round(baseTierSilver[tier] * multPreco);
+        if (slotPrefix === "HEAD" || slotPrefix === "SHOES") {
+          baseS = Math.round(baseS * 0.72);
+        }
+        for (let enc = 0; enc <= 4; enc++) {
+          const encMult = 1 + enc * 0.65;
+          itens.push({
+            id: `T${tier}_${slotPrefix}_${codLinha}${enc > 0 ? "@" + enc : ""}`,
+            name: `${pecaPt} de ${nomeLinha} T${tier}.${enc}`,
+            tier,
+            enchant: enc,
+            category: "Armaduras",
+            weight: peso,
+            baseSilver: Math.round(baseS * encMult)
+          });
+        }
+      }
+
+      for (let t = 4; t <= 8; t++) {
+        for (const [cod, nome, pArm, pHead, pShoes, mS] of linhasPlaca) {
+          adicionarPeca("ARMOR", "Armadura de Placas", cod, nome, t, pArm, mS);
+          adicionarPeca("HEAD", "Elmo de Placas", cod, nome, t, pHead, mS);
+          adicionarPeca("SHOES", "Botas de Placas", cod, nome, t, pShoes, mS);
+        }
+        for (const [cod, nome, pArm, pHead, pShoes, mS] of linhasTecido) {
+          adicionarPeca("ARMOR", "Robe de Tecido", cod, nome, t, pArm, mS);
+          adicionarPeca("HEAD", "Capuz de Tecido", cod, nome, t, pHead, mS);
+          adicionarPeca("SHOES", "Sandálias de Tecido", cod, nome, t, pShoes, mS);
+        }
+        for (const [cod, nome, pArm, pHead, pShoes, mS] of linhasCouro) {
+          adicionarPeca("ARMOR", "Jaqueta de Couro", cod, nome, t, pArm, mS);
+          adicionarPeca("HEAD", "Capuz de Couro", cod, nome, t, pHead, mS);
+          adicionarPeca("SHOES", "Botas de Couro", cod, nome, t, pShoes, mS);
+        }
+      }
+
+      return itens.concat([
+        { id: "T4_MAIN_SWORD", name: "Espada Larga T4", tier: 4, enchant: 0, category: "Armas", weight: 2.2, baseSilver: 15500 },
+        { id: "T6_MAIN_SWORD", name: "Espada Larga T6", tier: 6, enchant: 0, category: "Armas", weight: 2.8, baseSilver: 55000 },
+        { id: "T6_2H_CLAYMORE", name: "Espada Grande (Claymore) T6", tier: 6, enchant: 0, category: "Armas", weight: 3.6, baseSilver: 62000 },
+        { id: "T6_2H_AXE", name: "Machado de Batalha T6", tier: 6, enchant: 0, category: "Armas", weight: 3.0, baseSilver: 54000 },
+        { id: "T6_2H_BOW", name: "Arco T6", tier: 6, enchant: 0, category: "Armas", weight: 2.4, baseSilver: 57000 },
+        { id: "T6_MAIN_FIRESTAFF", name: "Cajado de Fogo T6", tier: 6, enchant: 0, category: "Armas", weight: 2.3, baseSilver: 58000 },
+        { id: "T6_OFF_SHIELD", name: "Escudo T6", tier: 6, enchant: 0, category: "Mão Secundária", weight: 1.9, baseSilver: 41000 },
+        { id: "T6_OFF_BOOK", name: "Tomo de Feitiços T6", tier: 6, enchant: 0, category: "Mão Secundária", weight: 0.7, baseSilver: 40000 },
+        { id: "T6_OFF_TORCH", name: "Tocha T6", tier: 6, enchant: 0, category: "Mão Secundária", weight: 0.8, baseSilver: 38000 },
+        { id: "T7_MOUNT_ARMOREDHORSE", name: "Cavalo Blindado T7", tier: 7, enchant: 0, category: "Montarias", weight: 12.0, baseSilver: 185000 },
+        { id: "T8_CAPE", name: "Capa do Aventureiro T8", tier: 8, enchant: 0, category: "Acessórios", weight: 0.9, baseSilver: 95000 }
+      ]);
+    })();
+
+    const STORAGE_KEYS = {
+      config: "strepador_config_v2",
+      items: "strepador_items_v2",
+      customItems: "strepador_custom_items_v2",
+      portfolio: "strepador_portfolio_v2"
+    };
+
+    const estado = {
+      server: "west",
+      premium: true,
+      listingFeePct: 2.5,
+      cities: [...TODAS_CIDADES],
+      enchant: 0,
+      quality: 1,
+      category: "Todas",
+      tier: "all",
+      search: "",
+      sortBy: "padrao",
+      page: 1,
+      pageSize: 18,
+      items: [],
+      customItems: [],
+      prices: {},
+      selectedItemId: null,
+      portfolio: []
+    };
+
+    function formatarPrata(valor) {
+      const num = Number.isFinite(valor) ? Math.round(valor) : 0;
+      return num.toLocaleString("pt-BR");
+    }
+
+    function formatarSinalPrata(valor) {
+      const num = Number.isFinite(valor) ? Math.round(valor) : 0;
+      return (num >= 0 ? "+" : "-") + Math.abs(num).toLocaleString("pt-BR");
+    }
+
+    function obterTaxaTotalDecimal() {
+      const taxaVenda = estado.premium ? 0.04 : 0.08;
+      const taxaListagem = Math.max(0, parseFloat(estado.listingFeePct) || 0) / 100;
+      return Math.min(0.95, taxaVenda + taxaListagem);
+    }
+
+    function urlIconeItem(itemId, enchant = estado.enchant, quality = estado.quality) {
+      const baseId = String(itemId || "").split("@")[0];
+      const encSuffix = enchant > 0 ? `@${enchant}` : "";
+      return `https://render.albiononline.com/v1/item/${encodeURIComponent(baseId + encSuffix)}.png?quality=${quality}&size=96`;
+    }
+
+    function classificarCategoria(uniqueName = "") {
+      const u = uniqueName.toUpperCase();
+      if (u.includes("_OFF_")) return "Mão Secundária";
+      if (u.includes("MOUNT")) return "Montarias";
+      if (u.includes("WEAPON") || u.includes("_2H_") || u.includes("_MAIN_") || u.includes("BOW") || u.includes("STAFF") || u.includes("DAGGER") || u.includes("AXE") || u.includes("SWORD") || u.includes("HAMMER") || u.includes("MACE") || u.includes("SPEAR") || u.includes("QUARTERSTAFF")) return "Armas";
+      if (u.includes("ARMOR_") || u.includes("HEAD_") || u.includes("SHOES_")) return "Armaduras";
+      if (u.includes("CAPE") || u.includes("BAG")) return "Acessórios";
+      if (u.includes("METALBAR") || u.includes("PLANKS") || u.includes("CLOTH") || u.includes("LEATHER") || u.includes("ORE") || u.includes("WOOD") || u.includes("FIBER") || u.includes("HIDE") || u.includes("STONEBLOCK") || u.includes("ROCK")) return "Recursos";
+      if (u.includes("POTION") || u.includes("MEAL") || u.includes("FOOD")) return "Consumíveis";
+      if (u.includes("ARTEFACT") || u.includes("ARTIFACT")) return "Artefatos";
+      return "Outros";
+    }
+
+    function extrairTier(uniqueName = "") {
+      const m = uniqueName.match(/^T([1-8])_/i);
+      return m ? parseInt(m[1], 10) : 4;
+    }
+
+    function mostrarAviso(msg, tipo = "info") {
+      const banner = document.getElementById("bannerAviso");
+      const interno = document.getElementById("bannerInterno");
+      const texto = document.getElementById("mensagemAviso");
+      const estilos = {
+        info: "bg-strep-surface2 text-purple-100 border-strep-border",
+        ok: "bg-emerald-950/80 text-emerald-200 border-emerald-500/40",
+        warn: "bg-amber-950/80 text-amber-200 border-amber-500/40",
+        err: "bg-rose-950/80 text-rose-200 border-rose-500/40"
+      };
+      interno.className = "rounded-xl px-3 py-2.5 text-xs flex items-start justify-between gap-2 border " + (estilos[tipo] || estilos.info);
+      texto.textContent = msg;
+      banner.classList.remove("hidden");
+    }
+
+    function fecharAviso() {
+      document.getElementById("bannerAviso").classList.add("hidden");
+    }
+
+    function salvarEstadoLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.config, JSON.stringify({
+          server: estado.server,
+          premium: estado.premium,
+          listingFeePct: estado.listingFeePct,
+          cities: estado.cities,
+          enchant: estado.enchant,
+          quality: estado.quality
+        }));
+        localStorage.setItem(STORAGE_KEYS.customItems, JSON.stringify(estado.customItems));
+        localStorage.setItem(STORAGE_KEYS.portfolio, JSON.stringify(estado.portfolio));
+      } catch (_) {}
+    }
+
+    function carregarEstadoLocal() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.config) || "null");
+        if (cfg) {
+          if (SERVIDORES[cfg.server]) estado.server = cfg.server;
+          if (typeof cfg.premium === "boolean") estado.premium = cfg.premium;
+          if (typeof cfg.listingFeePct === "number") estado.listingFeePct = cfg.listingFeePct;
+          if (Array.isArray(cfg.cities) && cfg.cities.length) estado.cities = cfg.cities;
+          if (typeof cfg.enchant === "number") estado.enchant = cfg.enchant;
+          if (typeof cfg.quality === "number") estado.quality = cfg.quality;
+        }
+        const custom = JSON.parse(localStorage.getItem(STORAGE_KEYS.customItems) || "[]");
+        if (Array.isArray(custom)) estado.customItems = custom;
+
+        const pf = JSON.parse(localStorage.getItem(STORAGE_KEYS.portfolio) || "[]");
+        if (Array.isArray(pf)) estado.portfolio = pf;
+      } catch (_) {}
+    }
+
+    function sincronizarControlesConfig() {
+      document.getElementById("seletorServidor").value = estado.server;
+      document.getElementById("seletorEncantamentoTopo").value = String(estado.enchant);
+      document.getElementById("seletorQualidadeTopo").value = String(estado.quality);
+      document.getElementById("taxaImpostoMercadoInput").value = estado.listingFeePct;
+
+      const btnPrem = document.getElementById("botaoTogglePremium");
+      if (estado.premium) {
+        btnPrem.textContent = "Com Premium";
+        btnPrem.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold border transition min-h-[36px] bg-emerald-500/20 text-emerald-200 border-emerald-400/50";
+      } else {
+        btnPrem.textContent = "Sem Premium";
+        btnPrem.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold border transition min-h-[36px] bg-rose-500/20 text-rose-200 border-rose-400/50";
+      }
+
+      const vendaPct = estado.premium ? 4.0 : 8.0;
+      const listPct = Math.max(0, parseFloat(estado.listingFeePct) || 0);
+      const totalPct = (vendaPct + listPct).toFixed(1).replace(".", ",");
+      document.getElementById("resumoTaxasConfig").textContent =
+        `Taxa total de venda estimada: ${totalPct}% (${vendaPct.toFixed(1).replace(".", ",")}% venda + ${listPct.toFixed(1).replace(".", ",")}% listagem)`;
+
+      const nomesEnc = [".0 Normal", ".1 Incomum", ".2 Raro", ".3 Épico", ".4 Lendário"];
+      const nomesQual = ["", "Q1 Normal", "Q2 Bom", "Q3 Excepcional", "Q4 Excelente", "Q5 Obra-prima"];
+      document.getElementById("rotuloVarianteTopo").textContent =
+        `${(nomesEnc[estado.enchant] || ".0").split(" ")[0]} • ${nomesQual[estado.quality] || "Q1 Normal"}`;
+
+      renderizarCidadesConfig();
+    }
+
+    function renderizarCidadesConfig() {
+      const container = document.getElementById("containerCidadesConfig");
+      document.getElementById("contadorCidades").textContent = estado.cities.length;
+      container.innerHTML = TODAS_CIDADES.map(city => {
+        const ativa = estado.cities.includes(city);
+        return `<button onclick="alternarCidade('${city}')" class="px-2.5 py-1 rounded-xl text-[11px] font-bold border transition ${
+          ativa
+            ? "bg-fuchsia-500/25 text-fuchsia-100 border-fuchsia-400/60"
+            : "bg-strep-surface text-purple-300/60 border-strep-border/60"
+        }">${city}</button>`;
+      }).join("");
+    }
+
+    function alternarCidade(city) {
+      if (estado.cities.includes(city)) {
+        if (estado.cities.length <= 1) {
+          mostrarAviso("Mantenha ao menos uma cidade selecionada.", "warn");
+          return;
+        }
+        estado.cities = estado.cities.filter(c => c !== city);
+      } else {
+        estado.cities.push(city);
+      }
+      salvarEstadoLocal();
+      sincronizarControlesConfig();
+      popularSelects();
+      renderizarMercado();
+      calcularFlip();
+      calcularRota();
+      renderizarPortfolio();
+    }
+
+    function selecionarTodasCidades() {
+      estado.cities = [...TODAS_CIDADES];
+      salvarEstadoLocal();
+      sincronizarControlesConfig();
+      popularSelects();
+      renderizarMercado();
+    }
+
+    function selecionarApenasReais() {
+      estado.cities = [...CIDADES_REAIS];
+      salvarEstadoLocal();
+      sincronizarControlesConfig();
+      popularSelects();
+      renderizarMercado();
+    }
+
+    function alternarPremium() {
+      estado.premium = !estado.premium;
+      salvarEstadoLocal();
+      sincronizarControlesConfig();
+      recalcularTudo();
+    }
+
+    function aoMudarTaxas() {
+      const val = parseFloat(document.getElementById("taxaImpostoMercadoInput").value);
+      estado.listingFeePct = Number.isFinite(val) && val >= 0 ? val : 0;
+      salvarEstadoLocal();
+      sincronizarControlesConfig();
+      recalcularTudo();
+    }
+
+    function alternarPainelConfig() {
+      const painel = document.getElementById("painelConfigGlobal");
+      const btn = document.getElementById("botaoConfigGlobal");
+      const abrindo = painel.classList.contains("hidden");
+      painel.classList.toggle("hidden", !abrindo);
+      btn.setAttribute("aria-expanded", String(abrindo));
+    }
+
+    function aoMudarServidor() {
+      estado.server = document.getElementById("seletorServidor").value;
+      salvarEstadoLocal();
+      buscarPrecosMercado();
+    }
+
+    function aoMudarEncantamento(val) {
+      estado.enchant = Math.max(0, Math.min(4, parseInt(val, 10) || 0));
+      salvarEstadoLocal();
+      sincronizarControlesConfig();
+      buscarPrecosMercado();
+    }
+
+    function aoMudarQualidade(val) {
+      estado.quality = Math.max(1, Math.min(5, parseInt(val, 10) || 1));
+      salvarEstadoLocal();
+      sincronizarControlesConfig();
+      buscarPrecosMercado();
+    }
+
+    function aoDigitarBusca() {
+      const input = document.getElementById("campoBusca");
+      estado.search = input.value.trim().toLowerCase();
+      document.getElementById("botaoLimparBusca").classList.toggle("hidden", !estado.search);
+      estado.page = 1;
+      renderizarMercado();
+      renderizarCatalogoCompleto();
+    }
+
+    function limparBusca() {
+      document.getElementById("campoBusca").value = "";
+      estado.search = "";
+      document.getElementById("botaoLimparBusca").classList.add("hidden");
+      estado.page = 1;
+      renderizarMercado();
+      renderizarCatalogoCompleto();
+    }
+
+    function renderizarChipsCategorias() {
+      const el = document.getElementById("chipsCategorias");
+      el.innerHTML = CATEGORIAS.map(cat => {
+        const ativa = estado.category === cat;
+        return `<button onclick="selecionarCategoria('${cat}')" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border transition shrink-0 ${
+          ativa
+            ? "bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white border-fuchsia-400"
+            : "bg-strep-surface text-purple-200/80 border-strep-border hover:bg-strep-surface2"
+        }">${cat}</button>`;
+      }).join("");
+    }
+
+    function selecionarCategoria(cat) {
+      estado.category = cat;
+      estado.page = 1;
+      renderizarChipsCategorias();
+      renderizarMercado();
+    }
+
+    function aoMudarFiltroMercado() {
+      estado.tier = document.getElementById("seletorTier").value;
+      estado.sortBy = document.getElementById("ordenacaoMercado").value;
+      estado.page = 1;
+      renderizarMercado();
+    }
+
+    function todosOsItens() {
+      const mapa = new Map();
+      for (const it of FALLBACK_CATALOGO) mapa.set(it.id, { ...it });
+      for (const it of estado.items) mapa.set(it.id, { ...mapa.get(it.id), ...it });
+      for (const it of estado.customItems) mapa.set(it.id, { ...it, custom: true });
+      return Array.from(mapa.values());
+    }
+
+    function gerarPrecoSimulado(item) {
+      const enc = typeof item.enchant === "number" ? item.enchant : estado.enchant;
+      const multEnc = 1 + enc * 0.65;
+      const multQual = 1 + (estado.quality - 1) * 0.18;
+      const base = (item.baseSilver || (item.tier || 4) * 9000) * multEnc * multQual;
+      const cidadeFator = {
+        Martlock: 0.96,
+        Bridgewatch: 0.98,
+        Lymhurst: 0.95,
+        "Fort Sterling": 0.97,
+        Thetford: 0.99,
+        Caerleon: 1.08,
+        Brecilien: 1.05,
+        "Black Market": 1.24
+      };
+
+      const porCidade = {};
+      for (const c of TODAS_CIDADES) {
+        const f = cidadeFator[c] || 1;
+        const sellMin = Math.max(100, Math.round(base * f));
+        const buyMax = Math.max(80, Math.round(sellMin * 0.84));
+        porCidade[c] = { sellMin, buyMax, updatedAt: "Estimativa local" };
+      }
+      return porCidade;
+    }
+
+    function obterResumoPrecoItem(item) {
+      const porCidade = estado.prices[item.id] || gerarPrecoSimulado(item);
+      const cidadesAtivas = estado.cities.length ? estado.cities : CIDADES_REAIS;
+      let menorVenda = Infinity;
+      let maiorCompra = 0;
+
+      for (const c of cidadesAtivas) {
+        const p = porCidade[c];
+        if (!p) continue;
+        if (p.sellMin > 0 && p.sellMin < menorVenda) menorVenda = p.sellMin;
+        if (p.buyMax > maiorCompra) maiorCompra = p.buyMax;
+      }
+
+      if (!Number.isFinite(menorVenda)) menorVenda = 0;
+      const spreadPct = menorVenda > 0 && maiorCompra > 0
+        ? (((maiorCompra * (1 - obterTaxaTotalDecimal())) - menorVenda) / menorVenda) * 100
+        : 0;
+
+      return { menorVenda, maiorCompra, spreadPct, porCidade };
+    }
+
+    function itensFiltrados() {
+      return todosOsItens()
+        .filter(it => {
+          if (estado.category !== "Todas" && it.category !== estado.category) return false;
+          if (estado.tier !== "all" && String(it.tier) !== String(estado.tier)) return false;
+          if (estado.search) {
+            const q = estado.search;
+            const matchNome = (it.name || "").toLowerCase().includes(q);
+            const matchId = (it.id || "").toLowerCase().includes(q);
+            if (!matchNome && !matchId) return false;
+          }
+          return true;
+        })
+        .map(it => ({ ...it, resumo: obterResumoPrecoItem(it) }))
+        .sort((a, b) => {
+          if (estado.sortBy === "nome") return (a.name || "").localeCompare(b.name || "", "pt-BR");
+          if (estado.sortBy === "menor_venda") return (a.resumo.menorVenda || Infinity) - (b.resumo.menorVenda || Infinity);
+          if (estado.sortBy === "maior_compra") return (b.resumo.maiorCompra || 0) - (a.resumo.maiorCompra || 0);
+          if (estado.sortBy === "spread") return b.resumo.spreadPct - a.resumo.spreadPct;
+          return (a.tier || 0) - (b.tier || 0) || (a.name || "").localeCompare(b.name || "", "pt-BR");
+        });
+    }
+
+    function renderizarMercado() {
+      const lista = itensFiltrados();
+      const totalPages = Math.max(1, Math.ceil(lista.length / estado.pageSize));
+      estado.page = Math.max(1, Math.min(estado.page, totalPages));
+
+      const inicio = (estado.page - 1) * estado.pageSize;
+      const paginaItens = lista.slice(inicio, inicio + estado.pageSize);
+
+      document.getElementById("contadorItensVisiveis").textContent = lista.length;
+      document.getElementById("infoPaginacao").textContent = `Página ${estado.page} de ${totalPages}`;
+      document.getElementById("btnPaginaAnterior").disabled = estado.page <= 1;
+      document.getElementById("btnProximaPagina").disabled = estado.page >= totalPages;
+
+      const container = document.getElementById("containerListaMercado");
+      if (!paginaItens.length) {
+        container.innerHTML = `<div class="col-span-full bg-strep-surface border border-strep-border rounded-2xl p-6 text-center text-xs text-purple-200/75">Nenhum item encontrado com os filtros atuais.</div>`;
+        return;
+      }
+
+      container.innerHTML = paginaItens.map(it => {
+        const { menorVenda, maiorCompra, spreadPct } = it.resumo;
+        const spreadClasse = spreadPct >= 0 ? "text-emerald-300 bg-emerald-500/15" : "text-rose-300 bg-rose-500/15";
+        const encItem = typeof it.enchant === "number" ? it.enchant : estado.enchant;
+        return `
+          <article onclick="abrirModalItem('${it.id}')" class="cursor-pointer bg-strep-surface hover:bg-strep-surface2/90 border border-strep-border rounded-2xl p-3 flex flex-col justify-between gap-2.5 transition active:scale-[0.99]">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="${urlIconeItem(it.id, encItem)}" alt="${it.name}" loading="lazy" onerror="this.style.visibility='hidden'" class="w-11 h-11 rounded-xl bg-strep-surface2 border border-strep-border/70 object-contain p-1 shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-200">T${it.tier || "?"} • ${it.category || "Item"}</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded tabular-nums ${spreadClasse}">${spreadPct >= 0 ? "+" : ""}${spreadPct.toFixed(1).replace(".", ",")}%</span>
+                </div>
+                <h3 class="text-xs font-bold text-white truncate mt-1">${it.name}</h3>
+                <p class="text-[10px] text-purple-200/60 font-mono truncate">${it.id}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-strep-border/60 text-[11px]">
+              <div class="bg-strep-surface2/80 rounded-xl px-2 py-1.5">
+                <div class="text-[10px] text-purple-200/65">Menor Venda</div>
+                <div class="font-bold text-fuchsia-300 tabular-nums">${menorVenda > 0 ? formatarPrata(menorVenda) : "—"}</div>
+              </div>
+              <div class="bg-strep-surface2/80 rounded-xl px-2 py-1.5">
+                <div class="text-[10px] text-purple-200/65">Maior Compra</div>
+                <div class="font-bold text-sky-300 tabular-nums">${maiorCompra > 0 ? formatarPrata(maiorCompra) : "—"}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function mudarPagina(delta) {
+      estado.page += delta;
+      renderizarMercado();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function popularSelects() {
+      const itens = todosOsItens();
+      const opcoesItens = itens.map(i => `<option value="${i.id}">${i.name} (T${i.tier || "?"})</option>`).join("");
+      const cidadesDisp = estado.cities.length ? estado.cities : TODAS_CIDADES;
+      const opcoesCidades = cidadesDisp.map(c => `<option value="${c}">${c}</option>`).join("");
+      const opcoesTodasCidades = TODAS_CIDADES.map(c => `<option value="${c}">${c}</option>`).join("");
+
+      for (const id of ["flipItemSelect", "rotaItemSelect", "craftItemSelect", "pfItemSelect"]) {
+        const el = document.getElementById(id);
+        const atual = el.value;
+        el.innerHTML = opcoesItens;
+        if (atual && itens.some(x => x.id === atual)) el.value = atual;
+        else if (estado.selectedItemId && itens.some(x => x.id === estado.selectedItemId)) el.value = estado.selectedItemId;
+      }
+
+      document.getElementById("flipCidadeSelect").innerHTML = opcoesCidades;
+      document.getElementById("rotaOrigemSelect").innerHTML = opcoesCidades;
+      document.getElementById("rotaDestinoSelect").innerHTML = opcoesTodasCidades;
+      document.getElementById("craftCidadeVendaSelect").innerHTML = opcoesTodasCidades;
+      document.getElementById("pfCidadeSelect").innerHTML = opcoesCidades;
+
+      if (!document.getElementById("flipCompraInput").value) {
+        preencherPrecosFlip();
+      }
+      if (!document.getElementById("rotaCompraInput").value) {
+        aoMudarRota();
+      }
+    }
+
+    function trocarAba(abaId) {
+      for (const sec of document.querySelectorAll("main > section")) {
+        sec.classList.toggle("hidden", sec.id !== abaId);
+      }
+      for (const btn of document.querySelectorAll("nav .nav-btn")) {
+        const ativa = btn.dataset.aba === abaId;
+        btn.classList.toggle("text-fuchsia-300", ativa);
+        btn.classList.toggle("border-fuchsia-400", ativa);
+        btn.classList.toggle("text-purple-200/70", !ativa);
+        btn.classList.toggle("border-transparent", !ativa);
+      }
+      if (abaId === "aba-catalogo") renderizarCatalogoCompleto();
+      if (abaId === "aba-portfolio") renderizarPortfolio();
+      recalcularTudo();
+    }
+
+    function alternarSubabaFlip(sub) {
+      const isFlip = sub === "flip";
+      document.getElementById("painelFlipCalculo").classList.toggle("hidden", !isFlip);
+      document.getElementById("painelRotasCalculo").classList.toggle("hidden", isFlip);
+
+      const bFlip = document.getElementById("subaba-flip");
+      const bRotas = document.getElementById("subaba-rotas");
+      bFlip.className = isFlip
+        ? "py-2 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white shadow-sm shadow-fuchsia-600/30 transition min-h-[40px]"
+        : "py-2 px-3 rounded-xl text-xs font-bold text-purple-200/80 hover:text-white transition min-h-[40px]";
+      bRotas.className = !isFlip
+        ? "py-2 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white shadow-sm shadow-fuchsia-600/30 transition min-h-[40px]"
+        : "py-2 px-3 rounded-xl text-xs font-bold text-purple-200/80 hover:text-white transition min-h-[40px]";
+
+      if (!isFlip) calcularRota();
+    }
+
+    function preencherPrecosFlip() {
+      const itemId = document.getElementById("flipItemSelect").value;
+      const city = document.getElementById("flipCidadeSelect").value;
+      const item = todosOsItens().find(i => i.id === itemId) || FALLBACK_CATALOGO[0];
+      const porCidade = (estado.prices[item.id] || gerarPrecoSimulado(item))[city] || { buyMax: 1000, sellMin: 1200 };
+
+      document.getElementById("flipItemIcone").src = urlIconeItem(item.id);
+      document.getElementById("flipCompraInput").value = porCidade.buyMax || 0;
+      document.getElementById("flipVendaInput").value = porCidade.sellMin || 0;
+      calcularFlip();
+    }
+
+    function calcularFlip() {
+      const itemId = document.getElementById("flipItemSelect").value;
+      if (itemId) document.getElementById("flipItemIcone").src = urlIconeItem(itemId);
+
+      const compra = Math.max(0, parseFloat(document.getElementById("flipCompraInput").value) || 0);
+      const venda = Math.max(0, parseFloat(document.getElementById("flipVendaInput").value) || 0);
+      const qtd = Math.max(1, parseInt(document.getElementById("flipQtdInput").value, 10) || 1);
+      const taxa = obterTaxaTotalDecimal();
+
+      const investimento = compra * qtd;
+      const receitaBruta = venda * qtd;
+      const taxasTotais = receitaBruta * taxa;
+      const receitaLiquida = receitaBruta - taxasTotais;
+      const lucroLiquido = receitaLiquida - investimento;
+      const lucroUnit = lucroLiquido / qtd;
+      const margem = investimento > 0 ? (lucroLiquido / investimento) * 100 : 0;
+
+      const elLucro = document.getElementById("flipLucroTotal");
+      elLucro.textContent = formatarSinalPrata(lucroLiquido);
+      elLucro.className = `text-2xl font-extrabold tabular-nums ${lucroLiquido >= 0 ? "text-emerald-300" : "text-rose-400"}`;
+
+      const badge = document.getElementById("flipMargemBadge");
+      badge.textContent = `Margem ${margem.toFixed(1).replace(".", ",")}%`;
+      badge.className = `px-2 py-0.5 rounded-full text-xs font-bold tabular-nums ${
+        margem >= 0 ? "bg-emerald-500/15 text-emerald-300" : "bg-rose-500/15 text-rose-300"
+      }`;
+
+      document.getElementById("flipLucroUnit").textContent = formatarSinalPrata(lucroUnit);
+      document.getElementById("flipTaxasTotal").textContent = formatarPrata(taxasTotais);
+      document.getElementById("flipInvestimento").textContent = formatarPrata(investimento);
+    }
+
+    function aoMudarRota() {
+      const itemId = document.getElementById("rotaItemSelect").value;
+      const origem = document.getElementById("rotaOrigemSelect").value;
+      const destino = document.getElementById("rotaDestinoSelect").value;
+      const item = todosOsItens().find(i => i.id === itemId) || FALLBACK_CATALOGO[0];
+      const mapaPrecos = estado.prices[item.id] || gerarPrecoSimulado(item);
+
+      document.getElementById("rotaItemIcone").src = urlIconeItem(item.id);
+      if (typeof item.weight === "number" && item.weight > 0) {
+        document.getElementById("rotaPesoUnitInput").value = item.weight;
+      }
+      if (mapaPrecos[origem]) {
+        document.getElementById("rotaCompraInput").value = mapaPrecos[origem].sellMin || mapaPrecos[origem].buyMax || 0;
+      }
+      if (mapaPrecos[destino]) {
+        document.getElementById("rotaVendaInput").value = mapaPrecos[destino].buyMax || mapaPrecos[destino].sellMin || 0;
+      }
+      calcularRota();
+    }
+
+    function calcularRota() {
+      const itemId = document.getElementById("rotaItemSelect").value;
+      const origem = document.getElementById("rotaOrigemSelect").value;
+      const item = todosOsItens().find(i => i.id === itemId) || FALLBACK_CATALOGO[0];
+      if (itemId) document.getElementById("rotaItemIcone").src = urlIconeItem(itemId);
+
+      const compra = Math.max(0, parseFloat(document.getElementById("rotaCompraInput").value) || 0);
+      const venda = Math.max(0, parseFloat(document.getElementById("rotaVendaInput").value) || 0);
+      const qtd = Math.max(1, parseInt(document.getElementById("rotaQtdInput").value, 10) || 1);
+      const pesoUnit = Math.max(0, parseFloat(document.getElementById("rotaPesoUnitInput").value) || 0);
+      const capCarga = Math.max(1, parseFloat(document.getElementById("rotaCapacidadeInput").value) || 1);
+      const custoExtraViagem = Math.max(0, parseFloat(document.getElementById("rotaCustoExtraInput").value) || 0);
+      const taxa = obterTaxaTotalDecimal();
+
+      const pesoTotal = qtd * pesoUnit;
+      const viagens = pesoUnit > 0 ? Math.max(1, Math.ceil(pesoTotal / capCarga)) : 1;
+      const custoCustosExtras = viagens * custoExtraViagem;
+      const investimento = compra * qtd;
+      const receitaLiquida = venda * qtd * (1 - taxa);
+      const lucroLiquido = receitaLiquida - investimento - custoCustosExtras;
+      const prataKg = pesoTotal > 0 ? lucroLiquido / pesoTotal : 0;
+      const lucroUnit = lucroLiquido / qtd;
+      const margem = investimento > 0 ? (lucroLiquido / investimento) * 100 : 0;
+
+      document.getElementById("rotaResumoPeso").textContent =
+        `Peso: ${pesoTotal.toFixed(1).replace(".", ",")} kg • ${viagens} ${viagens === 1 ? "viagem" : "viagens"}`;
+
+      const elLucro = document.getElementById("rotaLucroTotal");
+      elLucro.textContent = formatarSinalPrata(lucroLiquido);
+      elLucro.className = `text-2xl font-extrabold tabular-nums ${lucroLiquido >= 0 ? "text-emerald-300" : "text-rose-400"}`;
+
+      document.getElementById("rotaPrataKg").textContent = formatarSinalPrata(prataKg);
+      document.getElementById("rotaLucroUnit").textContent = formatarSinalPrata(lucroUnit);
+      document.getElementById("rotaMargem").textContent = `${margem.toFixed(1).replace(".", ",")}%`;
+
+      renderizarMelhoresDestinos(item, origem, compra, qtd, pesoUnit, capCarga, custoExtraViagem, taxa);
+    }
+
+    function renderizarMelhoresDestinos(item, origem, compraUnit, qtd, pesoUnit, capCarga, custoExtraViagem, taxa) {
+      const container = document.getElementById("listaMelhoresDestinos");
+      const mapaPrecos = estado.prices[item.id] || gerarPrecoSimulado(item);
+      const pesoTotal = qtd * pesoUnit;
+      const viagens = pesoUnit > 0 ? Math.max(1, Math.ceil(pesoTotal / capCarga)) : 1;
+      const custoExtraTotal = viagens * custoExtraViagem;
+      const investimento = compraUnit * qtd;
+
+      const candidatos = TODAS_CIDADES
+        .filter(c => c !== origem && mapaPrecos[c])
+        .map(c => {
+          const precoVenda = mapaPrecos[c].buyMax || mapaPrecos[c].sellMin || 0;
+          const lucro = (precoVenda * qtd * (1 - taxa)) - investimento - custoExtraTotal;
+          const prataKg = pesoTotal > 0 ? lucro / pesoTotal : 0;
+          return { cidade: c, precoVenda, lucro, prataKg };
+        })
+        .sort((a, b) => b.lucro - a.lucro)
+        .slice(0, 4);
+
+      container.innerHTML = candidatos.map(d => `
+        <button onclick="selecionarDestinoRota('${d.cidade}', ${d.precoVenda})" class="w-full flex items-center justify-between gap-2 bg-strep-surface2 hover:bg-strep-surface3 border border-strep-border/70 rounded-xl px-3 py-2 text-left transition">
+          <div>
+            <div class="text-xs font-bold text-white">${d.cidade}</div>
+            <div class="text-[10px] text-purple-200/70">Venda ref.: ${formatarPrata(d.precoVenda)} • ${formatarSinalPrata(d.prataKg)}/kg</div>
+          </div>
+          <div class="text-xs font-extrabold tabular-nums ${d.lucro >= 0 ? "text-emerald-300" : "text-rose-400"}">${formatarSinalPrata(d.lucro)}</div>
+        </button>
+      `).join("");
+    }
+
+    function selecionarDestinoRota(cidade, precoVenda) {
+      document.getElementById("rotaDestinoSelect").value = cidade;
+      document.getElementById("rotaVendaInput").value = precoVenda;
+      calcularRota();
+    }
+
+    function aoMudarItemCraft() {
+      const itemId = document.getElementById("craftItemSelect").value;
+      const item = todosOsItens().find(i => i.id === itemId) || FALLBACK_CATALOGO[0];
+      document.getElementById("craftItemIcone").src = urlIconeItem(item.id);
+      aoMudarCidadeCraft();
+    }
+
+    function aoMudarCidadeCraft() {
+      const itemId = document.getElementById("craftItemSelect").value;
+      const city = document.getElementById("craftCidadeVendaSelect").value;
+      const item = todosOsItens().find(i => i.id === itemId) || FALLBACK_CATALOGO[0];
+      const mapaPrecos = estado.prices[item.id] || gerarPrecoSimulado(item);
+      if (mapaPrecos[city]) {
+        document.getElementById("craftVendaInput").value = mapaPrecos[city].sellMin || mapaPrecos[city].buyMax || 0;
+      }
+      calcularCraft();
+    }
+
+    function aplicarPresetRrr(valor) {
+      document.getElementById("craftRrrInput").value = valor;
+      calcularCraft();
+    }
+
+    function calcularCraft() {
+      const itemId = document.getElementById("craftItemSelect").value;
+      if (itemId) document.getElementById("craftItemIcone").src = urlIconeItem(itemId);
+
+      const qtd = Math.max(1, parseInt(document.getElementById("craftQtdInput").value, 10) || 1);
+      const matPorItem = Math.max(0, parseFloat(document.getElementById("craftMatQtdInput").value) || 0);
+      const custoMatUnit = Math.max(0, parseFloat(document.getElementById("craftMatPrecoInput").value) || 0);
+      const rrrPct = Math.min(90, Math.max(0, parseFloat(document.getElementById("craftRrrInput").value) || 0));
+      const taxaEstacaoUnit = Math.max(0, parseFloat(document.getElementById("craftTaxaEstacaoInput").value) || 0);
+      const vendaUnit = Math.max(0, parseFloat(document.getElementById("craftVendaInput").value) || 0);
+      const taxaMercado = obterTaxaTotalDecimal();
+
+      const rrrDecimal = rrrPct / 100;
+      const matBrutos = qtd * matPorItem;
+      const matDevolvidos = matBrutos * rrrDecimal;
+      const custoLiquidoMat = (matBrutos - matDevolvidos) * custoMatUnit;
+      const taxaEstacaoTotal = qtd * taxaEstacaoUnit;
+      const custoTotal = custoLiquidoMat + taxaEstacaoTotal;
+      const receitaLiquida = qtd * vendaUnit * (1 - taxaMercado);
+      const lucroLiquido = receitaLiquida - custoTotal;
+      const margem = custoTotal > 0 ? (lucroLiquido / custoTotal) * 100 : 0;
+
+      const elLucro = document.getElementById("craftLucroTotal");
+      elLucro.textContent = formatarSinalPrata(lucroLiquido);
+      elLucro.className = `text-2xl font-extrabold tabular-nums ${lucroLiquido >= 0 ? "text-emerald-300" : "text-rose-400"}`;
+
+      const badge = document.getElementById("craftMargemBadge");
+      badge.textContent = `Margem ${margem.toFixed(1).replace(".", ",")}%`;
+      badge.className = `px-2 py-0.5 rounded-full text-xs font-bold tabular-nums ${
+        margem >= 0 ? "bg-emerald-500/15 text-emerald-300" : "bg-rose-500/15 text-rose-300"
+      }`;
+
+      document.getElementById("craftCustoLiquidoMat").textContent = formatarPrata(custoLiquidoMat);
+      document.getElementById("craftTaxaEstacaoTotal").textContent = formatarPrata(taxaEstacaoTotal);
+      document.getElementById("craftMatDevolvidos").textContent = matDevolvidos.toFixed(1).replace(".", ",");
+    }
+
+    function adicionarAoPortfolio() {
+      const itemId = document.getElementById("pfItemSelect").value;
+      const city = document.getElementById("pfCidadeSelect").value;
+      const qty = Math.max(1, parseInt(document.getElementById("pfQtdInput").value, 10) || 1);
+      const buy = Math.max(0, parseFloat(document.getElementById("pfCompraInput").value) || 0);
+      const target = Math.max(0, parseFloat(document.getElementById("pfAlvoInput").value) || 0);
+
+      const item = todosOsItens().find(i => i.id === itemId);
+      if (!item || buy <= 0) {
+        mostrarAviso("Informe um item válido e um preço de compra maior que zero.", "warn");
+        return;
+      }
+
+      estado.portfolio.unshift({
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        itemId: item.id,
+        itemName: item.name,
+        city,
+        qty,
+        buy,
+        target: target > 0 ? target : Math.round(buy * 1.15),
+        status: "aberto"
+      });
+
+      salvarEstadoLocal();
+      renderizarPortfolio();
+      mostrarAviso("Operação adicionada ao portfólio.", "ok");
+    }
+
+    function marcarOperacaoConcluida(opId) {
+      const op = estado.portfolio.find(x => x.id === opId);
+      if (!op) return;
+      op.status = op.status === "concluido" ? "aberto" : "concluido";
+      salvarEstadoLocal();
+      renderizarPortfolio();
+    }
+
+    function removerOperacaoPortfolio(opId) {
+      estado.portfolio = estado.portfolio.filter(x => x.id !== opId);
+      salvarEstadoLocal();
+      renderizarPortfolio();
+    }
+
+    function renderizarPortfolio() {
+      const taxa = obterTaxaTotalDecimal();
+      let capitalAlocado = 0;
+      let lucroRealizado = 0;
+      let emAberto = 0;
+
+      for (const op of estado.portfolio) {
+        const invest = op.buy * op.qty;
+        const retornoLiquido = op.target * op.qty * (1 - taxa);
+        const lucroEst = retornoLiquido - invest;
+
+        if (op.status === "concluido") {
+          lucroRealizado += lucroEst;
+        } else {
+          capitalAlocado += invest;
+          emAberto += lucroEst;
+        }
+      }
+
+      document.getElementById("pfCapitalAlocado").textContent = formatarPrata(capitalAlocado);
+      const elReal = document.getElementById("pfLucroRealizado");
+      elReal.textContent = formatarSinalPrata(lucroRealizado);
+      elReal.className = `text-base sm:text-lg font-extrabold tabular-nums mt-0.5 ${lucroRealizado >= 0 ? "text-emerald-300" : "text-rose-400"}`;
+
+      const elAberto = document.getElementById("pfEmAberto");
+      elAberto.textContent = formatarSinalPrata(emAberto);
+      elAberto.className = `text-base sm:text-lg font-extrabold tabular-nums mt-0.5 ${emAberto >= 0 ? "text-fuchsia-300" : "text-rose-400"}`;
+
+      const container = document.getElementById("listaPortfolio");
+      if (!estado.portfolio.length) {
+        container.innerHTML = `<div class="bg-strep-surface border border-strep-border rounded-2xl p-5 text-center text-xs text-purple-200/70">Nenhuma operação registrada ainda.</div>`;
+        return;
+      }
+
+      container.innerHTML = estado.portfolio.map(op => {
+        const lucroEst = (op.target * op.qty * (1 - taxa)) - (op.buy * op.qty);
+        const concluido = op.status === "concluido";
+        return `
+          <div class="bg-strep-surface border border-strep-border rounded-2xl p-3 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="${urlIconeItem(op.itemId)}" alt="" class="w-10 h-10 rounded-xl bg-strep-surface2 border border-strep-border/70 object-contain p-1 shrink-0" />
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold text-white truncate">${op.itemName}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded font-bold ${concluido ? "bg-emerald-500/20 text-emerald-300" : "bg-fuchsia-500/20 text-fuchsia-200"}">${concluido ? "Concluído" : "Aberto"}</span>
+                </div>
+                <div class="text-[11px] text-purple-200/70 tabular-nums">${op.city} • ${op.qty}x • Compra ${formatarPrata(op.buy)} → Alvo ${formatarPrata(op.target)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-xs font-extrabold tabular-nums mr-1 ${lucroEst >= 0 ? "text-emerald-300" : "text-rose-400"}">${formatarSinalPrata(lucroEst)}</span>
+              <button onclick="marcarOperacaoConcluida('${op.id}')" class="px-2 py-1 rounded-lg bg-strep-surface2 hover:bg-strep-surface3 border border-strep-border text-[11px] font-bold text-emerald-300">${concluido ? "Reabrir" : "Concluir"}</button>
+              <button onclick="removerOperacaoPortfolio('${op.id}')" class="px-2 py-1 rounded-lg bg-strep-surface2 hover:bg-strep-surface3 border border-strep-border text-[11px] font-bold text-rose-400">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function adicionarItemPersonalizado() {
+      const idRaw = document.getElementById("itemManualId").value.trim().toUpperCase();
+      const nomeRaw = document.getElementById("itemManualNome").value.trim();
+      const cat = document.getElementById("itemManualCategoria").value;
+
+      if (!idRaw) {
+        mostrarAviso("Digite um ID de item (ex.: T6_2H_AXE).", "warn");
+        return;
+      }
+
+      const novo = {
+        id: idRaw,
+        name: nomeRaw || idRaw,
+        tier: extrairTier(idRaw),
+        enchant: 0,
+        category: cat,
+        weight: 1.0,
+        baseSilver: 20000
+      };
+
+      estado.customItems = estado.customItems.filter(x => x.id !== idRaw);
+      estado.customItems.unshift(novo);
+      salvarEstadoLocal();
+
+      document.getElementById("itemManualId").value = "";
+      document.getElementById("itemManualNome").value = "";
+
+      popularSelects();
+      renderizarMercado();
+      renderizarCatalogoCompleto();
+      mostrarAviso(`Item "${novo.name}" adicionado ao catálogo.`, "ok");
+    }
+
+    function renderizarCatalogoCompleto() {
+      const lista = todosOsItens().filter(it => {
+        if (!estado.search) return true;
+        const q = estado.search;
+        return (it.name || "").toLowerCase().includes(q) || (it.id || "").toLowerCase().includes(q);
+      });
+
+      document.getElementById("statusBancoItens").textContent =
+        `${lista.length} itens disponíveis no catálogo (${estado.items.length} oficiais + ${estado.customItems.length} personalizados).`;
+
+      const container = document.getElementById("listaCatalogoCompleto");
+      container.innerHTML = lista.slice(0, 80).map(it => `
+        <div class="bg-strep-surface border border-strep-border rounded-2xl p-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${urlIconeItem(it.id, typeof it.enchant === 'number' ? it.enchant : estado.enchant)}" alt="" loading="lazy" class="w-10 h-10 rounded-xl bg-strep-surface2 border border-strep-border/70 object-contain p-1 shrink-0" />
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${it.name}</div>
+              <div class="text-[10px] text-purple-200/65 font-mono truncate">${it.id} • T${it.tier || "?"}</div>
+            </div>
+          </div>
+          <button onclick="abrirModalItem('${it.id}')" class="px-2.5 py-1.5 rounded-xl bg-strep-surface2 hover:bg-strep-surface3 border border-strep-border text-[11px] font-bold text-fuchsia-200 shrink-0">Ver</button>
+        </div>
+      `).join("");
+    }
+
+    function abrirModalItem(itemId) {
+      const item = todosOsItens().find(x => x.id === itemId);
+      if (!item) return;
+      if (typeof item.enchant === "number" && item.enchant >= 0 && item.enchant <= 4) {
+        estado.enchant = item.enchant;
+        salvarEstadoLocal();
+        sincronizarControlesConfig();
+      }
+      estado.selectedItemId = item.id;
+
+      document.getElementById("modalEncantamento").value = String(estado.enchant);
+      document.getElementById("modalQualidade").value = String(estado.quality);
+      atualizarConteudoModalItem(item);
+      document.getElementById("modalDetalhesItem").classList.remove("hidden");
+    }
+
+    function aoMudarVarianteModal() {
+      estado.enchant = parseInt(document.getElementById("modalEncantamento").value, 10) || 0;
+      estado.quality = parseInt(document.getElementById("modalQualidade").value, 10) || 1;
+      salvarEstadoLocal();
+      sincronizarControlesConfig();
+      const item = todosOsItens().find(x => x.id === estado.selectedItemId);
+      if (item) atualizarConteudoModalItem(item);
+      buscarPrecosMercado();
+    }
+
+    function atualizarConteudoModalItem(item) {
+      document.getElementById("modalIcone").src = urlIconeItem(item.id, estado.enchant, estado.quality);
+      document.getElementById("modalTitulo").textContent = item.name;
+      document.getElementById("modalId").textContent = `${item.id} • Tier ${item.tier || "?"}`;
+
+      const porCidade = (estado.prices[item.id] || gerarPrecoSimulado(item));
+      const cidadesDisp = estado.cities.length ? estado.cities : TODAS_CIDADES;
+
+      document.getElementById("modalTabelaCidades").innerHTML = cidadesDisp.map(c => {
+        const p = porCidade[c] || { sellMin: 0, buyMax: 0 };
+        return `
+          <div class="flex items-center justify-between bg-strep-surface2 border border-strep-border/60 rounded-xl px-3 py-2 text-xs">
+            <span class="font-bold text-white">${c}</span>
+            <div class="flex items-center gap-3 tabular-nums">
+              <span class="text-fuchsia-300 font-semibold">Venda: ${p.sellMin > 0 ? formatarPrata(p.sellMin) : "—"}</span>
+              <span class="text-sky-300 font-semibold">Compra: ${p.buyMax > 0 ? formatarPrata(p.buyMax) : "—"}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function fecharModalItem() {
+      document.getElementById("modalDetalhesItem").classList.add("hidden");
+    }
+
+    function fecharModalAoClicarFora(ev) {
+      if (ev.target && ev.target.id === "modalDetalhesItem") fecharModalItem();
+    }
+
+    function enviarItemParaFlip() {
+      const id = estado.selectedItemId;
+      fecharModalItem();
+      trocarAba("aba-flipper");
+      alternarSubabaFlip("flip");
+      if (id) {
+        document.getElementById("flipItemSelect").value = id;
+        preencherPrecosFlip();
+      }
+    }
+
+    function enviarItemParaRota() {
+      const id = estado.selectedItemId;
+      fecharModalItem();
+      trocarAba("aba-flipper");
+      alternarSubabaFlip("rotas");
+      if (id) {
+        document.getElementById("rotaItemSelect").value = id;
+        aoMudarRota();
+      }
+    }
+
+    async function fetchComTimeout(url, ms = 6500) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const resp = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
+        return resp;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function carregarBancoItensOficial(forcarRede = false) {
+      const statusEl = document.getElementById("textoUltimaAtualizacao");
+      statusEl.textContent = "Sincronizando banco de itens...";
+
+      if (!forcarRede) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(STORAGE_KEYS.items) || "null");
+          if (Array.isArray(cached) && cached.length > 0) {
+            estado.items = cached;
+            popularSelects();
+            renderizarMercado();
+            renderizarCatalogoCompleto();
+            statusEl.textContent = `${todosOsItens().length} itens carregados do cache local.`;
+            return;
+          }
+        } catch (_) {}
+      }
+
+      try {
+        const resp = await fetchComTimeout("https://raw.githubusercontent.com/ao-data/ao-bin-dumps/master/formatted/items.json", 7000);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        const parsed = (Array.isArray(data) ? data : [])
+          .filter(it => it && it.UniqueName && (it.UniqueName.startsWith("T4_") || it.UniqueName.startsWith("T5_") || it.UniqueName.startsWith("T6_") || it.UniqueName.startsWith("T7_") || it.UniqueName.startsWith("T8_")))
+          .slice(0, 400)
+          .map(it => {
+            const loc = it.LocalizedNames || {};
+            const nome = loc["PT-BR"] || loc["EN-US"] || it.UniqueName;
+            return {
+              id: it.UniqueName,
+              name: nome,
+              tier: extrairTier(it.UniqueName),
+              enchant: 0,
+              category: classificarCategoria(it.UniqueName),
+              weight: 1.0,
+              baseSilver: extrairTier(it.UniqueName) * 14000
+            };
+          });
+
+        if (!parsed.length) throw new Error("Nenhum item retornado");
+        estado.items = parsed;
+        try { localStorage.setItem(STORAGE_KEYS.items, JSON.stringify(parsed)); } catch (_) {}
+        statusEl.textContent = `${todosOsItens().length} itens sincronizados.`;
+      } catch (err) {
+        estado.items = FALLBACK_CATALOGO;
+        statusEl.textContent = `Catálogo base ativo (${todosOsItens().length} itens) • Modo offline/fallback.`;
+        mostrarAviso(`Não foi possível baixar a lista remota (${err.message}). O catálogo base continua disponível para uso imediato.`, "warn");
+      }
+
+      popularSelects();
+      renderizarMercado();
+      renderizarCatalogoCompleto();
+    }
+
+    async function recarregarBancoItensOficial() {
+      await carregarBancoItensOficial(true);
+      await buscarPrecosMercado();
+    }
+
+    async function buscarPrecosMercado() {
+      const icon = document.getElementById("iconeAtualizar");
+      icon.classList.add("animate-spin");
+
+      const listaBase = todosOsItens().slice(0, 25);
+      const ids = listaBase.map(i => {
+        const enc = typeof i.enchant === "number" && i.enchant > 0 ? i.enchant : estado.enchant;
+        const encSuffix = enc > 0 ? `@${enc}` : "";
+        return encodeURIComponent(i.id.split("@")[0] + encSuffix);
+      });
+
+      const cidadesQuery = CIDADES_REAIS.map(c => encodeURIComponent(c)).join(",");
+      const baseUrl = SERVIDORES[estado.server] || SERVIDORES.west;
+      const endpoint = `${baseUrl}/api/v2/stats/prices/${ids.join(",")}?locations=${cidadesQuery}&qualities=${estado.quality}`;
+
+      const ponto = document.getElementById("pontoStatus");
+      const textoSt = document.getElementById("textoStatus");
+
+      try {
+        const resp = await fetchComTimeout(endpoint, 6000);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const rows = await resp.json();
+
+        if (Array.isArray(rows) && rows.length > 0) {
+          for (const row of rows) {
+            const rawId = String(row.item_id || "").split("@")[0];
+            if (!rawId || !row.city) continue;
+            if (!estado.prices[rawId]) {
+              const found = listaBase.find(x => x.id === rawId) || { tier: 4, baseSilver: 15000 };
+              estado.prices[rawId] = gerarPrecoSimulado(found);
+            }
+            const sellMin = Number(row.sell_price_min) || estado.prices[rawId][row.city]?.sellMin || 0;
+            const buyMax = Number(row.buy_price_max) || estado.prices[rawId][row.city]?.buyMax || 0;
+            estado.prices[rawId][row.city] = {
+              sellMin,
+              buyMax,
+              updatedAt: row.sell_price_min_date || "Agora"
+            };
+          }
+          ponto.className = "w-1.5 h-1.5 rounded-full bg-emerald-400";
+          textoSt.textContent = "Ao Vivo";
+          document.getElementById("textoUltimaAtualizacao").textContent =
+            `Preços atualizados (${estado.server.toUpperCase()}) • ${new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
+        } else {
+          throw new Error("Sem dados na resposta");
+        }
+      } catch (_) {
+        for (const it of listaBase) {
+          if (!estado.prices[it.id]) estado.prices[it.id] = gerarPrecoSimulado(it);
+        }
+        ponto.className = "w-1.5 h-1.5 rounded-full bg-amber-400";
+        textoSt.textContent = "Estimado";
+        document.getElementById("textoUltimaAtualizacao").textContent =
+          `${todosOsItens().length} itens prontos • Estimativas de mercado ativas.`;
+      } finally {
+        icon.classList.remove("animate-spin");
+        renderizarMercado();
+        recalcularTudo();
+      }
+    }
+
+    async function atualizarManualmente() {
+      await buscarPrecosMercado();
+      mostrarAviso("Dados do mercado atualizados.", "ok");
+    }
+
+    function recalcularTudo() {
+      calcularFlip();
+      calcularRota();
+      calcularCraft();
+      renderizarPortfolio();
+    }
+
+    (function iniciar() {
+      carregarEstadoLocal();
+      sincronizarControlesConfig();
+      renderizarChipsCategorias();
+      popularSelects();
+      renderizarMercado();
+      recalcularTudo();
+      carregarBancoItensOficial(false).then(() => buscarPrecosMercado());
+    })();
+  </script>
+</body>
+</html>
